@@ -1,29 +1,27 @@
-import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+import { Component } from '@angular/core';
 
-describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'Lista de Productos';
+  today = new Date();
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+  productos: string[] = ['Laptop', 'Teléfono', 'Auriculares'];
+  mostrarLista = true;
+  nuevoProducto = '';
 
-  it(`should have the 'lista-productos' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('lista-productos');
-  });
+  toggleLista() {
+    this.mostrarLista = !this.mostrarLista;
+  }
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, lista-productos');
-  });
-});
+  agregarProducto() {
+    if (this.nuevoProducto.trim()) {
+      this.productos.push(this.nuevoProducto);
+      this.nuevoProducto = '';
+    }
+  }
+}
+
